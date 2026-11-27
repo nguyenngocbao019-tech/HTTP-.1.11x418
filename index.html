@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>http://1.1x418</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0b0714;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .slide {
+      width: 390px;
+      min-height: 780px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 40px 20px;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(112, 48, 200, 0.28), transparent 65%),
+        linear-gradient(180deg, #1b0c38 0%, #120826 55%, #0e061e 100%);
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .sub-tag {
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(255, 196, 77, 0.4);
+      background: rgba(255, 180, 30, 0.08);
+      color: #f3c46b;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .terminal-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background: rgba(16, 8, 36, 0.92);
+      border: 1px solid rgba(145, 92, 230, 0.45);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(34, 17, 70, 0.85);
+      border-bottom: 1px solid rgba(145, 92, 230, 0.25);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.purple { background: #a855f7; }
+
+    .header-text {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #c4b5fd;
+    }
+
+    .terminal-body {
+      padding: 20px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .meta-line {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #a78bfa;
+      font-weight: 600;
+    }
+
+    .code-heading {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .quote-box {
+      background: rgba(245, 158, 11, 0.14);
+      border-left: 3px solid #f59e0b;
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 15px;
+      line-height: 1.45;
+      color: #fde68a;
+    }
+
+    .vi-highlight {
+      font-size: 19px;
+      font-weight: 800;
+      color: #f59e0b;
+      margin-top: 2px;
+    }
+
+    .status-note {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 14px;
+      color: #c4b5fd;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 16px;
+      background: #f59e0b;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 10px;
+    }
+
+    .action-btn {
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .qr-box {
+      position: relative;
+      z-index: 1;
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="sub-tag">&gt; TRÍCH CHUẨN GỐC</div>
+
+    <div class="terminal-card">
+      <div class="terminal-header">
+        <div class="dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot purple"></span>
+        </div>
+        <div class="header-text">http://1.1x418</div>
+      </div>
+
+      <div class="terminal-body">
+        <div class="meta-line">HTTP/1.1 · MÃ 418 · 2026</div>
+        <div class="code-heading">http://1.1x418</div>
+        <div class="quote-box">
+          This code is reserved for future use.
+        </div>
+        <div class="vi-highlight">&rarr; Để dành cho tương lai</div>
+        <div class="status-note">
+          2026: trạng thái "reserved"<span class="cursor"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="action-btn" id="copyCodeBtn">Sao chép mã</button>
+      <button type="button" class="action-btn" id="copyLinkBtn">Sao chép link</button>
+    </div>
+
+    <div class="qr-box">
+      <div id="qrcode"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const CODE_VALUE = "http://1.1x418";
+
+    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(CODE_VALUE);
+      alert("Đã sao chép: " + CODE_VALUE);
+    });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(window.location.href);
+      alert("Đã sao chép link trang");
+    });
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: window.location.href,
+      width: 104,
+      height: 104,
+      colorDark: "#1b0c38",
+      colorLight: "#ffffff"
+    });
+  </script>
+</body>
+</html>
